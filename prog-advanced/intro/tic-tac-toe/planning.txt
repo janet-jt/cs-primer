@@ -1,0 +1,42 @@
+Option 1:
+	- Model the state as the state of the board
+	- e.g. 3x3 array of arrays with player tokens for each item
+	- New moves are entered as (x, y) coords
+	- New moves are valid if array location is empty
+	- ... how to compute victory?
+	- Printing the board is basically printing the state
+	- Maybe we also store who is the current player
+	- Would we need to be able to undo a move?
+	- We wouldn't be able to replay the game? Or save partial game in a database and continue?
+
+Option 2:
+	- Model the state as the sequence of moves
+	- Derive the layout of the board from the prior sequence of moves
+	- Computing victory is comparably hard/easy
+	- A little more work to print the board
+	- Maybe a little more work to validate moves?
+	- IF we want to support replaying a game or undoing moves etc, this will be straightforward
+
+Oz will go with option 2
+
+- State is a sequence of moves in a Python list
+- Each move will be modeled as an integer between 0 and 8 inclusive
+- Validation: must be an integer in range that hasn't already been selected
+
+add_move(moves, m) -> true/false
+	- validate the move
+	- append m to moves
+
+check_winner(moves) -> 0, 1 or None
+	- deinterleave played moves into those player 0 and player 1 e.g., [0, 9, 1, 8 ,2] would become [0, 1, 2] 		and [9, 8]
+	- Treat each player's moves as sets
+	- Compare the played moves to victory condition move sets, e.g. {0, 1, 2} would be a horizontal victory
+	- Subtracting played set from victory condition set results in an empty or non-empty set... if empty, that 		player has won
+
+print_board(moves)
+	- reformat 1 x 9 list as 3 x 3 grid, for printing
+	- have default items of A to I, so that player can select which square to play
+	- for each move that has been made, overwrite the placeholder letter with X or O
+
+next_player(moves)
+	- len(moves) % 2

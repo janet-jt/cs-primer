@@ -1,0 +1,15 @@
+***
+
+Now:
+	- Write a function verify(digit) -> true/false, which validates a string of digit characters according to Luhn algorithm
+	- The final digit will be the check digit: iterate through others in reverse order, doubling each second digit (starting from rightmost non-check digit) to compute a total, adding together the resulting digits, combining to compute a total, which should be 10 - checkdigit mod 10
+	- testing strategy: verify("17893729974") -> True, verify("17893729975") -> False
+	- Stick to simple imperative style
+	- Consider using lookup table
+
+Later:
+	- Don't assume input is well formed, add extra tests to cover
+	- General refactor
+	- Consider funcitonal formulation
+	- Consider using a lookup table
+
